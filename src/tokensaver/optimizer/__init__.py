@@ -14,6 +14,7 @@ from tokensaver.optimizer import (
     filler,
     json_minify,
     long_examples,
+    long_urls,
     repeated_instructions,
     whitespace,
 )
@@ -21,7 +22,15 @@ from tokensaver.optimizer.base import Edit, Risk, Suggestion, apply_edits, map_b
 from tokensaver.pricing import ModelInfo, input_cost
 
 # Whitespace runs after the rules that delete text, so it also tidies the gaps they leave.
-RULES = (json_minify, duplicates, repeated_instructions, filler, whitespace, long_examples)
+RULES = (
+    json_minify,
+    duplicates,
+    repeated_instructions,
+    filler,
+    whitespace,
+    long_examples,
+    long_urls,
+)
 RULE_NAMES = tuple(rule.NAME for rule in RULES)
 
 

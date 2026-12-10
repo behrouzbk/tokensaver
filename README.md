@@ -223,7 +223,7 @@ total.
 | `--apply safe` | **Default.** Applies only the safe rules (`json`, `whitespace`). Review rules are listed with their savings but not applied. |
 | `--apply all` | Applies every rule. Read the suggestions first. |
 | `--apply none` | Applies nothing; just shows the suggestions. |
-| `--apply json,duplicates` | Applies only the rules you list. Names: `json`, `whitespace`, `duplicates`, `repeated-instructions`, `filler`, `long-examples`. |
+| `--apply json,duplicates` | Applies only the rules you list. Names: `json`, `whitespace`, `duplicates`, `repeated-instructions`, `filler`, `long-examples`, `long-urls`. |
 | `--output FILE`, `-o FILE` | Saves the optimized prompt to `FILE`. Without it, nothing is written. The input file is **never** overwritten. |
 | `--force` | Lets `--output` replace a file that already exists. It still refuses to overwrite the input file. |
 | `--no-diff` | Hides the before/after diff (it is shown by default). |
@@ -473,6 +473,7 @@ Code blocks are never changed. Few-shot examples are never reworded.
 | `repeated-instructions` | review | Finds the same instruction given twice in different words, such as "Always respond in JSON" and "Remember to always respond in JSON". |
 | `filler` | review | Removes polite filler ("I would like you to please…", "As an AI language model…", "Thanks in advance!") and shortens wordy phrases ("in order to" → "to"). |
 | `long-examples` | review | Flags few-shot examples over ~150 tokens and prompts with more than 3 examples. Only flags them; it never edits. |
+| `long-urls` | review | Strips tracking parameters (utm_*, fbclid, gclid, mc_eid, ref) from URLs over ~80 characters. Other parameters are preserved. |
 
 Every saving is **measured**: tokensaver counts the prompt before and after each change on
 the model you chose. Changes that save nothing on that model are not listed. (Safe

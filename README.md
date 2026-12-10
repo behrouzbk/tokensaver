@@ -10,6 +10,7 @@
 [![CI](https://github.com/behrouzbk/tokensaver/actions/workflows/ci.yml/badge.svg)](https://github.com/behrouzbk/tokensaver/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/prompt-tokensaver.svg)](https://pypi.org/project/prompt-tokensaver/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/behrouzbk/tokensaver/blob/main/LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/behrouzbk/tokensaver/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/behrouzbk/tokensaver/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 
 <a href="https://github.com/behrouzbk/tokensaver/tree/main/examples/calibration">
@@ -567,15 +568,17 @@ Please read this before relying on the numbers.
 
 - [x] Calibrate the Claude and Gemini estimate factors against official token counters
 - [ ] Measured factors for more scripts (Bengali, Greek, Tamil, ...) and for Latin-script
-  languages other than English on Claude
+  languages other than English on Claude ([#40](https://github.com/behrouzbk/tokensaver/issues/40))
 - [x] `--json` output for CI pipelines and scripts
 - [x] Check that requests share a cacheable prefix (`tokensaver cache-check`)
 - [x] Prompt-caching cost estimates for the fixed part (`tokensaver request`)
-- [ ] Output-token cost estimates
+- [ ] Output-token cost estimates ([#38](https://github.com/behrouzbk/tokensaver/issues/38))
 - [x] Cost per successful task from logged API usage (`tokensaver task-cost`)
 - [x] Directory mode: scan all prompts in a project (`tokensaver scan`)
-- [ ] More rules: verbose markdown, long URLs, unused template variables
-- [ ] GitHub Action that comments token savings on pull requests
+- [ ] More rules: long URLs ([#35](https://github.com/behrouzbk/tokensaver/issues/35)), unfilled template placeholders
+  ([#36](https://github.com/behrouzbk/tokensaver/issues/36)), verbose markdown
+- [ ] GitHub Action that comments token savings on pull requests ([#39](https://github.com/behrouzbk/tokensaver/issues/39))
+- [ ] pre-commit hook ([#37](https://github.com/behrouzbk/tokensaver/issues/37))
 
 Ideas and votes are welcome in the issues.
 
@@ -586,6 +589,25 @@ Ideas and votes are welcome in the issues.
 Contributions are very welcome: new rules, better heuristics, price updates and bug
 reports. Read [CONTRIBUTING.md](https://github.com/behrouzbk/tokensaver/blob/main/CONTRIBUTING.md) for the 5-minute setup. Each rule is one
 small file with its own tests, so it is a good first contribution.
+
+**Where to start:**
+
+- 🟢 [Good first issues](https://github.com/behrouzbk/tokensaver/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22):
+  small, well-scoped tasks, each one says which files to touch.
+- 🌍 **Speak a language other than English?** Add its filler phrases in
+  [#5](https://github.com/behrouzbk/tokensaver/issues/5). No coding needed: post the phrases
+  and we'll add them. Chinese, Spanish, German, French, Arabic, Hindi and more are open.
+- 🙋 [Help wanted](https://github.com/behrouzbk/tokensaver/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22):
+  bigger pieces such as the GitHub Action and output-token pricing.
+- 💬 Questions or ideas: [Discussions](https://github.com/behrouzbk/tokensaver/discussions).
+
+Comment on an issue to claim it, and you'll get a reply and a review within a few days.
+
+**Contributors:** thank you to everyone who has helped make tokensaver better 🙏
+
+<a href="https://github.com/behrouzbk/tokensaver/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=behrouzbk/tokensaver" alt="tokensaver contributors">
+</a>
 
 ## Need help cutting your AI costs? Work with me
 

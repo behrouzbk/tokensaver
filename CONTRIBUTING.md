@@ -81,6 +81,15 @@ Prices live in `src/tokensaver/data/prices.json`.
    `tokenizer`. A test enforces this. Every other model needs an `estimate_factor`.
 5. Update the models table in `README.md`.
 
+## Claiming an issue
+
+- Comment on the issue to claim it. The first claim wins, and the maintainer confirms it.
+- **One claimed issue per person at a time.** Once your PR is merged, pick up another.
+- A claim lapses after **2 weeks** without a PR or an update, so the issue can go to someone
+  else. Busy? Just leave a comment and the claim stays yours.
+- For [#5](https://github.com/behrouzbk/tokensaver/issues/5) (filler phrases), claim one
+  language; the status table in the issue shows which are taken.
+
 ## Pull requests
 
 - One topic per pull request, with a short description of the why.

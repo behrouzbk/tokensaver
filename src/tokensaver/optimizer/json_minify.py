@@ -86,8 +86,14 @@ def _fenced_candidates(text: str, fences: list[tuple[int, int]]) -> list[Edit]:
     return edits
 
 
-def _inline_candidates(text: str, fences: list[tuple[int, int]]) -> list[Edit]:
-    edits: list[Edit] = []
+def json_spans(text: str) -> list[tuple[int, int]]:
+    """Character spans of inline JSON objects/arrays the json rule can act on.
+
+    Only spans the minify rule would actually consider: JSON that starts at
+    the beginning of a line and is followed by the end of the line or file.
+    """
+    fences = code_fence_spans(text)
+    spans: list[tuple[int, int]] = []
     cursor = 0
     for match in _JSON_START.finditer(text):
         start = match.end() - 1
@@ -101,17 +107,23 @@ def _inline_candidates(text: str, fences: list[tuple[int, int]]) -> list[Edit]:
         rest = text[end : len(text) if line_end == -1 else line_end]
         if rest.strip():
             continue  # JSON-looking text followed by prose; leave it alone
-        small = _minified_if_safe(text[start:end])
-        if small is not None:
-            edits.append(Edit(start, end, small))
-            cursor = end
-    return edits
+        spans.append((start, end))
+        cursor = end
+    return spans
+
+
+def _inline_candidates(text: str) -> list[Edit]:
+    return [
+        Edit(start, end, small)
+        for start, end in json_spans(text)
+        if (small := _minified_if_safe(text[start:end])) is not None
+    ]
 
 
 def find(text: str) -> list[Suggestion]:
     fences = code_fence_spans(text)
     edits = sorted(
-        _fenced_candidates(text, fences) + _inline_candidates(text, fences),
+        _fenced_candidates(text, fences) + _inline_candidates(text),
         key=lambda e: e.start,
     )
     return [

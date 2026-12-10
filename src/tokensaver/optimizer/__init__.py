@@ -15,6 +15,7 @@ from tokensaver.optimizer import (
     json_minify,
     long_examples,
     long_urls,
+    placeholders,
     repeated_instructions,
     whitespace,
 )
@@ -29,6 +30,7 @@ RULES = (
     filler,
     whitespace,
     long_examples,
+    placeholders,
     long_urls,
 )
 RULE_NAMES = tuple(rule.NAME for rule in RULES)

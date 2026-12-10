@@ -17,7 +17,7 @@ def gpt4o():
 
 
 def test_rule_names_are_unique() -> None:
-    assert len(set(RULE_NAMES)) == len(RULE_NAMES) == 7
+    assert len(set(RULE_NAMES)) == len(RULE_NAMES) == 8
 
 
 def test_resolve_selection() -> None:

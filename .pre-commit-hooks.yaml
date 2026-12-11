@@ -1,0 +1,7 @@
+- id: tokensaver-scan
+  name: tokensaver scan
+  description: Show the tokens, cost and possible savings of changed prompt files. Never edits files.
+  entry: python -m tokensaver.pre_commit
+  language: python
+  files: (?i)\.(txt|md|prompt)$
+  types: [text]

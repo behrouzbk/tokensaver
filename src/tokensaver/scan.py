@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Iterable
 from dataclasses import dataclass
 from fnmatch import fnmatch
 from pathlib import Path
@@ -64,18 +65,43 @@ def find_prompt_files(root: Path, patterns: tuple[str, ...] = DEFAULT_PATTERNS) 
     return sorted(found)
 
 
+def _measure(
+    path: Path, name: str, model: ModelInfo, everything: frozenset[str]
+) -> FileScan | None:
+    """Measure one file; None if it is not UTF-8 text."""
+    try:
+        text = read_file(path)
+    except UnicodeDecodeError:
+        return None
+    safe = optimize(text, model)
+    full = optimize(text, model, everything)
+    return FileScan(name, safe.tokens_before, safe.tokens_saved, full.tokens_saved)
+
+
 def scan(root: Path, model: ModelInfo, patterns: tuple[str, ...] = DEFAULT_PATTERNS) -> ScanResult:
     files, skipped = [], []
     everything = resolve_selection("all")
     for path in find_prompt_files(root, patterns):
         relative = path.relative_to(root).as_posix()
-        try:
-            text = read_file(path)
-        except UnicodeDecodeError:
+        measured = _measure(path, relative, model, everything)
+        if measured is None:
             skipped.append(relative)
-            continue
-        safe = optimize(text, model)
-        full = optimize(text, model, everything)
-        files.append(FileScan(relative, safe.tokens_before, safe.tokens_saved, full.tokens_saved))
+        else:
+            files.append(measured)
+    files.sort(key=lambda f: (-f.all_saved, f.path))
+    return ScanResult(model=model, files=files, skipped=skipped)
+
+
+def scan_files(paths: Iterable[Path], model: ModelInfo) -> ScanResult:
+    """Measure exactly these files, as pre-commit passes them. Nothing is written."""
+    files, skipped = [], []
+    everything = resolve_selection("all")
+    for path in paths:
+        name = path.as_posix()
+        measured = _measure(path, name, model, everything)
+        if measured is None:
+            skipped.append(name)
+        else:
+            files.append(measured)
     files.sort(key=lambda f: (-f.all_saved, f.path))
     return ScanResult(model=model, files=files, skipped=skipped)

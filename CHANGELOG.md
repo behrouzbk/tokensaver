@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - `long-urls` rule: strips tracking parameters (utm_*, fbclid, gclid, mc_eid, ref) from URLs over ~80 characters (#35).
+- `tokensaver-scan` pre-commit hook: `.pre-commit-hooks.yaml` scans the staged `.txt`, `.md`
+  and `.prompt` files and reports tokens, cost and savings. Report only, never edits files (#37).
 
 ## [0.9.0] - 2026-11-09
 

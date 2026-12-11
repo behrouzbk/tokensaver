@@ -5,3 +5,4 @@
   language: python
   files: (?i)\.(txt|md|prompt)$
   types: [text]
+  require_serial: true  # one table for all files instead of one per parallel batch

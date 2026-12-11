@@ -134,6 +134,25 @@ pip install prompt-tokensaver
 The command is `tokensaver`. Requires Python 3.10 or newer. Works on Windows, macOS and
 Linux.
 
+## Use with pre-commit
+
+The repo ships a [pre-commit](https://pre-commit.com) hook that scans the `.txt`, `.md` and
+`.prompt` files you change and shows their tokens, cost and possible savings. It only reads
+files, so it never rewrites a prompt, and it stays offline.
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/behrouzbk/tokensaver
+    rev: main  # or a release tag that includes the hook
+    hooks:
+      - id: tokensaver-scan
+        # args: [-m, claude-sonnet-5-5]   # optional, default: gpt-4o
+```
+
+Then `pre-commit run --all-files`. The hook only reports; it never edits files and never
+blocks a commit because of what it finds.
+
 ## Quick start (2 minutes)
 
 ```bash
@@ -579,7 +598,7 @@ Please read this before relying on the numbers.
 - [ ] More rules: long URLs ([#35](https://github.com/behrouzbk/tokensaver/issues/35)), unfilled template placeholders
   ([#36](https://github.com/behrouzbk/tokensaver/issues/36)), verbose markdown
 - [ ] GitHub Action that comments token savings on pull requests ([#39](https://github.com/behrouzbk/tokensaver/issues/39))
-- [ ] pre-commit hook ([#37](https://github.com/behrouzbk/tokensaver/issues/37))
+- [x] pre-commit hook ([#37](https://github.com/behrouzbk/tokensaver/issues/37))
 
 Ideas and votes are welcome in the issues.
 
